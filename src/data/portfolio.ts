@@ -13,6 +13,11 @@ import {
   Headphones,
   Users,
   Hotel,
+  ChefHat,
+  Calculator,
+  Crown,
+  Store,
+  Newspaper,
 } from "lucide-react";
 
 export const profile = {
@@ -185,6 +190,66 @@ export const projects: Project[] = [
     icon: ShieldCheck,
     featured: true,
     category: "mobile",
+  },
+  {
+    id: "waduds",
+    title: "Wadud's Fusion Thai & Indian Restaurant",
+    description: "Restaurant website with online ordering and table booking",
+    longDescription:
+      "A live website for a Thai, Korean and Indian fusion restaurant in Cressing, Braintree (UK). Customers browse a full categorised menu with allergen info on every dish, build a basket and check out for collection or delivery, or book a table by picking a date and an available time slot. Booking and order confirmations are emailed to both the restaurant and the customer via EmailJS, and the basket persists between visits.",
+    technologies: ["React", "Vite", "React Router", "EmailJS", "Responsive Design", "LocalStorage"],
+    icon: ChefHat,
+    demoUrl: "https://waduds-fusion-thai-indian-restauran.vercel.app/",
+    featured: true,
+    category: "web",
+  },
+  {
+    id: "clearledger",
+    title: "ClearLedger UK — Accounting Platform",
+    description: "Accounting firm website, client portal and practice admin panel",
+    longDescription:
+      "A three-part platform for a UK accounting practice. The public site covers services, pricing (monthly/annual toggle) and FAQs. The client portal handles Self Assessment (stepper with tax estimate), 9-box VAT returns with approve/submit, HMRC deadlines, drag-and-drop document upload, messages and billing. The admin panel adds KPIs and revenue charts, a filings pipeline, client management, a document review queue, invoicing and team workload, all sharing one in-memory store with role-based login.",
+    technologies: ["React", "TypeScript", "Vite", "React Router", "Recharts", "Context API"],
+    icon: Calculator,
+    demoUrl: "https://clearledger-uk.vercel.app/",
+    featured: true,
+    category: "web",
+  },
+  {
+    id: "chessclass",
+    title: "Chess Academy — Website & Management System",
+    description: "Chess school website with CMS, admin, coach and student portals",
+    longDescription:
+      "A full-stack platform for a chess academy: a public website (programs, coaches, tournaments, news, gallery, admissions) plus a role-based panel for admins, coaches and students. It manages students and staff, attendance, assessments and performance trends, schedules matches whose results appear on the site, and generates branded monthly PDF reports. Includes a website CMS, an enquiries inbox, FIDE ratings, custom branding themes and a companion React Native app on the same API.",
+    technologies: ["React", "TypeScript", "Node.js", "Express", "SQLite", "JWT", "jsPDF", "React Native"],
+    icon: Crown,
+    demoUrl: "https://chessclass-web.vercel.app/",
+    featured: true,
+    category: "web",
+  },
+  {
+    id: "vape-store",
+    title: "Vape Store — E-Commerce & Admin Dashboard",
+    description: "UK retail storefront with 3D products, checkout and analytics dashboard",
+    longDescription:
+      "A B2C storefront with an 18+ age gate, 3D product models in three.js, accounts with saved addresses, promo codes, reviews and a full checkout. Pricing and validation code is shared between browser and server, so totals are recalculated server-side and stock is taken inside a database transaction. The admin dashboard tracks revenue, margin and AOV over 7/30/90 days, manages an order pipeline, logged stock adjustments, customers, coupons and reviews.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Three.js", "Zustand", "Zod", "Node.js", "Express", "SQLite"],
+    icon: Store,
+    demoUrl: "https://vape-stock-market.vercel.app/",
+    featured: true,
+    category: "web",
+  },
+  {
+    id: "lankavoice",
+    title: "Lanka Voice Tamil — News Portal",
+    description: "Tamil-language news, sports and education portal with a CMS",
+    longDescription:
+      "A Sri Lankan Tamil news portal covering news, sports, education, arts and culture. Readers browse by category, search, read posts, and watch YouTube videos and Facebook Reels and a live section. A built-in admin panel lets editors write and edit posts with image upload, read messages from the contact form and manage site settings such as the logo and social links, all through a REST API.",
+    technologies: ["React", "Vite", "React Router", "REST API", "Tamil Typography", "CMS"],
+    icon: Newspaper,
+    demoUrl: "https://lankavoicetamil.vercel.app/",
+    featured: true,
+    category: "web",
   },
   {
     id: "gym",

@@ -20,6 +20,11 @@ const brand: Record<string, string> = {
   hotel: "#0ea5e9",
   "social-dashboard": "#6366f1",
   auralyx: "#ec4899",
+  waduds: "#d4a24c",
+  clearledger: "#059669",
+  chessclass: "#2563eb",
+  "vape-store": "#a855f7",
+  lankavoice: "#dc2626",
 };
 
 const Phone = ({ children, className = "", style }: { children: ReactNode; className?: string; style?: CSSProperties }) => (
@@ -300,6 +305,135 @@ const PortfolioWeb = ({ c }: { c: string }) => (
   </div>
 );
 
+const RestaurantWeb = ({ c }: { c: string }) => (
+  <div className="flex h-full flex-col bg-[#0d0e11] p-2 text-white">
+    <div className="mb-1.5 flex items-center justify-between">
+      <span className="font-serif text-[7px] font-bold" style={{ color: c }}>Wadud's</span>
+      <div className="flex gap-1.5 text-[5px] text-white/60"><span>Menu</span><span>Book</span><span>Order</span></div>
+    </div>
+    <div className="font-serif text-[10px] font-bold leading-tight">Thai, Korean &amp; <span style={{ color: c }}>Indian</span></div>
+    <div className="text-[5px] text-white/50">Cressing · Braintree</div>
+    <div className="mt-1 flex gap-1">
+      <span className="rounded px-1.5 py-0.5 text-[5px] font-bold text-[#0d0e11]" style={{ background: c }}>Book a table</span>
+      <span className="rounded border border-white/30 px-1.5 py-0.5 text-[5px]">Order online</span>
+    </div>
+    <div className="mt-auto grid grid-cols-3 gap-1">
+      {[["🍛", "Massaman", "£11.95"], ["🍜", "Pad Thai", "£10.50"], ["🍗", "Tikka Masala", "£11.50"]].map(([e, n, p]) => (
+        <div key={n} className="rounded-md bg-white/5 p-1">
+          <div className="text-center text-[11px]">{e}</div>
+          <div className="truncate text-[5px] font-semibold">{n}</div>
+          <div className="text-[5px]" style={{ color: c }}>{p}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const AccountingWeb = ({ c }: { c: string }) => (
+  <div className="flex h-full">
+    <div className="w-11 space-y-1.5 bg-[#0f172a] p-1.5">
+      <div className="h-3 w-3 rounded" style={{ background: c }} />
+      {[0, 1, 2, 3, 4].map((i) => <Bar key={i} w="80%" c={i === 1 ? c : "#ffffff30"} />)}
+    </div>
+    <div className="flex flex-1 flex-col gap-1.5 p-2">
+      <div className="text-[7px] font-extrabold">VAT return · Q3</div>
+      <div className="grid grid-cols-3 gap-1">
+        {[["Box 1 · VAT due", "£4,820"], ["Box 4 · Reclaimed", "£1,140"], ["Box 5 · Net", "£3,680"]].map(([l, v], i) => (
+          <div key={l} className="rounded bg-[#f8fafc] p-1">
+            <div className="truncate text-[4px] text-[#94a3b8]">{l}</div>
+            <div className="text-[7px] font-extrabold" style={{ color: i === 2 ? c : undefined }}>{v}</div>
+          </div>
+        ))}
+      </div>
+      <div className="flex-1 space-y-1 rounded bg-[#f8fafc] p-1">
+        {[["Self Assessment", "Due 31 Jan", "#f59e0b"], ["VAT Q3", "Approved", c], ["Payroll RTI", "Filed", "#10b981"]].map(([t, s, col]) => (
+          <div key={t} className="flex items-center justify-between rounded bg-white px-1 py-0.5 text-[5px] shadow-sm">
+            <span className="font-semibold">{t}</span>
+            <span className="rounded-full px-1 text-white" style={{ background: col }}>{s}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const ChessWeb = ({ c }: { c: string }) => (
+  <div className="flex h-full">
+    <div className="flex flex-1 flex-col gap-1.5 p-2">
+      <div className="text-[5px] font-bold uppercase tracking-widest" style={{ color: c }}>Chess Academy</div>
+      <div className="text-[9px] font-extrabold leading-tight">Think ahead.<br />Play to win.</div>
+      <div className="flex gap-1">
+        <span className="rounded px-1.5 py-0.5 text-[5px] font-bold text-white" style={{ background: c }}>Enroll now</span>
+        <span className="rounded bg-[#eff6ff] px-1.5 py-0.5 text-[5px]">Programs</span>
+      </div>
+      <div className="mt-auto space-y-0.5 rounded bg-[#f8fafc] p-1 text-[5px]">
+        {[["🥇", "Arjun", "1540"], ["🥈", "Meera", "1495"]].map(([m, n, r]) => (
+          <div key={n} className="flex justify-between"><span>{m} {n}</span><span className="font-bold">{r}</span></div>
+        ))}
+      </div>
+    </div>
+    <div className="grid w-[92px] grid-cols-8 self-center p-1">
+      {Array.from({ length: 64 }).map((_, i) => {
+        const dark = (Math.floor(i / 8) + i) % 2 === 1;
+        const piece = ({ 3: "♛", 4: "♚", 12: "♟", 27: "♞", 36: "♙", 45: "♘", 59: "♕", 60: "♔" } as Record<number, string>)[i];
+        return (
+          <div key={i} className="grid aspect-square place-items-center text-[7px] leading-none" style={{ background: dark ? c : "#dbeafe", color: dark ? "#fff" : "#0f172a" }}>
+            {piece}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+);
+
+const VapeWeb = ({ c }: { c: string }) => (
+  <div className="flex h-full flex-col bg-[#0c0a2a] p-2 text-white">
+    <div className="mb-1.5 flex items-center justify-between">
+      <span className="text-[8px] font-black italic uppercase tracking-tight">Vape<span style={{ color: c }}>Store</span></span>
+      <span className="rounded-full px-1.5 py-0.5 text-[5px] font-bold" style={{ background: c }}>🛒 2 · £24.98</span>
+    </div>
+    <div className="mb-1.5 rounded-md p-1.5 text-[6px] font-bold" style={{ background: `linear-gradient(90deg, ${c}, #ec4899)` }}>
+      Free UK delivery over £25 · 18+ only
+    </div>
+    <div className="grid flex-1 grid-cols-4 gap-1">
+      {["#22d3ee", "#f472b6", "#a3e635", "#fbbf24"].map((col, i) => (
+        <div key={col} className="flex flex-col rounded-md bg-white/5 p-1">
+          <div className="mx-auto mt-0.5 h-8 w-3 rounded-full" style={{ background: `linear-gradient(180deg, ${col}, ${col}55)`, boxShadow: `0 0 8px ${col}66` }} />
+          <div className="mt-auto text-[5px] font-bold">£{["9.99", "14.99", "4.99", "19.99"][i]}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const NewsWeb = ({ c }: { c: string }) => (
+  <div className="flex h-full flex-col">
+    <div className="flex items-center justify-between px-2 py-1 text-white" style={{ background: c }}>
+      <span className="text-[7px] font-black tracking-tight">LANKA VOICE TAMIL</span>
+      <span className="flex items-center gap-0.5 text-[5px] font-bold"><span className="h-1 w-1 animate-pulse rounded-full bg-white" />LIVE</span>
+    </div>
+    <div className="flex gap-1.5 border-b border-[#f1f5f9] px-2 py-0.5 text-[5px] text-[#64748b]">
+      {["செய்திகள்", "விளையாட்டு", "கல்வி", "கலை"].map((t, i) => (
+        <span key={t} style={{ color: i === 0 ? c : undefined, fontWeight: i === 0 ? 700 : 400 }}>{t}</span>
+      ))}
+    </div>
+    <div className="flex flex-1 gap-1.5 p-2">
+      <div className="flex flex-[1.4] flex-col rounded-md bg-[#fef2f2] p-1">
+        <div className="flex-1 rounded" style={{ background: `linear-gradient(135deg, ${c}55, #1e293b55)` }} />
+        <div className="mt-1 space-y-0.5"><Bar w="95%" c="#334155" h={3} /><Bar w="70%" c="#94a3b8" h={2} /></div>
+      </div>
+      <div className="flex flex-1 flex-col gap-1">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="flex flex-1 gap-1 rounded bg-[#f8fafc] p-0.5">
+            <div className="w-4 rounded-sm" style={{ background: i === 1 ? c : "#cbd5e1" }} />
+            <div className="flex-1 space-y-0.5 pt-0.5"><Bar w="90%" c="#64748b" h={2} /><Bar w="60%" c="#cbd5e1" h={2} /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
 // ── Design ─────────────────────────────────────────────────────────────────
 
 const DesignCanvas = ({ children, c, file }: { children: ReactNode; c: string; file: string }) => (
@@ -450,6 +584,16 @@ export const ProjectArt = ({ project, large }: { project: Project; large?: boole
     art = <Browser url="store.shop"><StoreWeb c={c} /></Browser>;
   } else if (project.id === "portfolio") {
     art = <Browser url="portfolio-freddy-vincent.vercel.app"><PortfolioWeb c={c} /></Browser>;
+  } else if (project.id === "waduds") {
+    art = <Browser url="waduds-fusion-thai-indian-restauran.vercel.app"><RestaurantWeb c={c} /></Browser>;
+  } else if (project.id === "clearledger") {
+    art = <Browser url="clearledger-uk.vercel.app/portal"><AccountingWeb c={c} /></Browser>;
+  } else if (project.id === "chessclass") {
+    art = <Browser url="chessclass-web.vercel.app"><ChessWeb c={c} /></Browser>;
+  } else if (project.id === "vape-store") {
+    art = <Browser url="vape-stock-market.vercel.app"><VapeWeb c={c} /></Browser>;
+  } else if (project.id === "lankavoice") {
+    art = <Browser url="lankavoicetamil.vercel.app"><NewsWeb c={c} /></Browser>;
   } else if (project.id === "social-dashboard") {
     art = <SocialDashboard c={c} />;
   } else if (project.id === "auralyx") {
